@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useRef } from 'react';
-import { uploadFileAction } from '../app/actions';
+
 
 export default function ImageUpload({ value, onChange, label = "Device Image" }) {
     const [isUploading, setIsUploading] = useState(false);
@@ -33,20 +33,18 @@ export default function ImageUpload({ value, onChange, label = "Device Image" })
         setError('');
 
         try {
-            const formData = new FormData();
-            formData.append('file', file);
+            const result = await new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = (e) => resolve(e.target.result);
+                reader.onerror = (e) => reject(e);
+                reader.readAsDataURL(file);
+            });
 
-            const result = await uploadFileAction(formData);
-
-            if (result.success) {
-                setPreview(result.url);
-                onChange(result.url); // Pass URL back to parent
-            } else {
-                setError(result.error || 'Upload failed');
-            }
+            setPreview(result);
+            onChange(result);
         } catch (err) {
             console.error(err);
-            setError('Upload failed');
+            setError('Failed to process image');
         } finally {
             setIsUploading(false);
         }

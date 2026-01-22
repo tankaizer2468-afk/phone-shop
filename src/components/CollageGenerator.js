@@ -185,7 +185,7 @@ export default function CollageGenerator() {
                     type="text"
                     placeholder="Enter SKU (e.g. KA4534)"
                     value={sku}
-                    onChange={(e) => setSku(e.target.value)}
+                    onChange={(e) => setSku(e.target.value.toUpperCase())}
                     style={{
                         padding: '0.75rem',
                         borderRadius: '4px',
