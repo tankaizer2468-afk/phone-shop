@@ -1,0 +1,87 @@
+.header {
+    background-color: var(--brand-black);
+    border-bottom: 1px solid var(--border-color);
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    /* Space between text and logo */
+}
+
+.brandGreen {
+    color: var(--brand-green);
+    text-shadow: 0 0 10px rgba(0, 255, 85, 0.3);
+}
+
+.brandWhite {
+    color: white;
+}
+
+.logoImage {
+    height: 32px;
+    /* Adjust size as needed */
+    width: auto;
+    border-radius: 4px;
+    /* Optional rounded corners */
+    border: 1px solid var(--brand-green);
+    /* Optional border */
+}
+
+
+.nav {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+}
+
+.link {
+    color: #cccccc;
+    /* Light grey default */
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.link:hover {
+    color: var(--brand-green);
+    text-shadow: 0 0 8px rgba(0, 255, 85, 0.5);
+    /* Glow effect on hover */
+}
+
+.highlight {
+    color: var(--brand-black);
+    background-color: var(--brand-green);
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    box-shadow: 0 0 10px rgba(0, 255, 85, 0.2);
+}
+
+.highlight:hover {
+    background-color: #00cc44;
+    /* Slightly darker green */
+    color: var(--brand-black);
+    box-shadow: 0 0 15px rgba(0, 255, 85, 0.4);
+    text-shadow: none;
+}
